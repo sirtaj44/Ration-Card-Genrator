@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<title>Fainal Ration Card Form</title>
+
+<style>
+body{font-family:Segoe UI;background:#f3f6fb;margin:0}
+.container{
+    max-width:1200px;margin:30px auto;background:#fff;
+    padding:35px;border-radius:20px;
+}
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+.input-box{display:flex;flex-direction:column}
+label{font-weight:600;margin-bottom:6px}
+input,select{
+    height:46px;border-radius:12px;
+    border:1px solid #ccc;padding:0 14px;
+}
+.button-group{
+    grid-column:1/-1;
+    display:flex;gap:20px;justify-content:center;
+    margin-top:25px;
+}
+button{
+    height:48px;padding:0 40px;border-radius:25px;
+    border:none;background:#1da1f2;color:#fff;
+    cursor:pointer;font-weight:600;
+}
+.hidden{display:none}
+.member-list{
+    grid-column:1/-1;margin-top:15px;
+}
+.member-item{
+    background:#f6f9ff;padding:10px 15px;
+    border-radius:10px;margin-bottom:8px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= MAIN FORM ================= -->
+<div class="container" id="mainForm">
+<h3>Main Input Form</h3>
+
+<div class="form-grid">
+
+<div class="input-box">
+<label>डिजिटाइ राशन कार्ड संख्या</label>
+<input id="rationNo" maxlength="12" value="2179"
+oninput="if(!this.value.startsWith('2179')) { this.value = '2179'; } else { this.value = '2179' + this.value.substring(4).replace(/[^0-9]/g,''); }">
+</div>
+
+<div class="input-box">
+<label>कार्ड का प्रकार</label>
+<select id="cardType">
+<option value="">चुनें</option>
+<option>पात्र गृहस्थी</option>
+<option>अन्त्योदय</option>
+</select>
+</div>
+
+<div class="input-box">
+    <label>जिला</label>
+    <select id="district">
+        <option value="">चुनें</option>
+        <option value="sultanpur">सुल्तानपुर</option>
+    <option value="lucknow" style="display: none;" disabled>Coming soon...</option>
+    <option value="ayodhya" style="display: none;" disabled >Coming soon...</option>
+    <option value="pratapgarh" style="display: none;" disabled>Coming soon...</option>
+    </select>
+</div>
+
+<div class="input-box">
+    <label>ब्लॉक</label>
+    <select id="block" disabled>
+        <option value="">पहले जिला चुनें</option>
+    </select>
+</div>
+
+<div class="input-box">
+    <label>गांव</label>
+    <select id="village" disabled>
+        <option value="">पहले ब्लॉक चुनें</option>
+    </select>
+</div>
+
+<div class="input-box">
+    <label>दुकानदार का नाम</label>
+    <select id="shopWonerName" disabled>
+        <option value="">चुनें</option>
+        <option value="रामलाल">रामलाल</option>
+        <option value="श्यामसुंदर">श्यामसुंदर</option>
+        <option value="Sirtaj">Sirtaj</option>
+    </select>
+</div>
+
+<div class="input-box">
+    <label>दुकान संख्या</label>
+    <input id="shopNo" readonly>
+</div>
+
+
+<div class="input-box">
+<label>धारक का नाम</label>
+<input id="holderName">
+</div>
+
+<div class="input-box">
+<label>पिता / पति का नाम</label>
+<input id="holderFather">
+</div>
+
+<div class="input-box">
+<label>माता का नाम</label>
+<input id="holderMother">
+</div>
+
+<div class="input-box">
+<label>सदस्यों की कुल संख्या</label>
+<select id="totalMembers">
+<option value="">चुनें</option>
+<option>1</option><option>2</option><option>3</option>
+<option>4</option><option>5</option><option>6</option><option>7</option>
+<option>8</option><option>9</option>
+<option >10</option>
+</select>
+</div>
+
+<div class="button-group">
+<button type="button" onclick="showMember()">Add Member</button>
+<button type="button" onclick="submitMain()">Submit</button>
+</div>
+
+</div>
+</div>
+
+<!-- ================= ADD MEMBER ================= -->
+<div class="container hidden" id="memberForm">
+<h3>Add Member</h3>
+
+<div class="form-grid">
+
+<div class="input-box">
+<label>सदस्य का नाम</label>
+<input id="mName">
+</div>
+
+<div class="input-box">
+<label>लिंग</label>
+<select id="mGender">
+<option>चुनें</option>
+<option>पुरुष</option>
+<option>महिला</option>
+</select>
+</div>
+
+<div class="input-box">
+<label>धारक से सम्बन्ध</label>
+<select id="mRelation">
+<option>चुनें</option>
+<option>स्वयं</option>
+<option>पति</option>
+<option>पत्नी</option>
+<option>सौहर/पति</option>
+<option>माता</option>
+<option>बहन</option>
+<option>पुत्र</option>
+<option>पुत्री</option>
+<option>बेटा</option>
+<option>बेटी</option>
+<option>दादा</option>
+<option>दादी</option>
+<option>नाना</option>
+<option>नानी</option>
+<option>भाई</option>
+<option>भाभी</option>
+<option>मामा</option>
+
+</select>
+</div>
+
+<div class="input-box">
+<label>पिता का नाम</label>
+<input id="mFather">
+</div>
+
+<div class="button-group">
+<button type="button" onclick="saveMember()">Save Member</button>
+<button type="button" onclick="showMain()">Back</button>
+</div>
+
+<div class="member-list" id="memberList"></div>
+
+</div>
+</div>
+
+<!--==============devaise part code================ -->
+<script>
+function createTableFlags(total) {
+    const flags = {};
+    for (let i = 1; i <= 10; i++) {
+        flags[`tables${i}`] = i <= total ? true : false;
+    }
+    return flags;
+}
+</script>
+<!-- ============================================ -->
+
+<script>
+const data = {
+    sultanpur: {
+        कुड़वार: {
+             "अगई": ["राम सूरत"],
+             "अझुई": ["देव राज यादव"],
+             "असरोगा": ["मोहम्मद ज़ैद"],
+             "बबुरी": ["अरुण कुमार तिवारी"],
+             "बहलोलपुर": ["गिरिजा प्रसाद"],
+             "बहमरपुर": ["गिरिजा दत्त"],
+             "बहुबारा": ["साधन सहकारी समिति लिमिटेड अगई"],
+	     "बसंतपुर तिवारीपुर": ["रामनेवाज़"],
+	     "बालापश्चिम": ["वंदना"],
+             "भदहरा": ["मंजू"],
+             "भगवानपुर": ["दुर्गा प्रसाद जायसवाल"],
+             "भंडार परसरामपुर": ["जनार्दन पाठक"], 
+             "भाटी": ["श्रीराम कुमार"],
+	     "बुकुनपुर": ["जाहिर अहमद "],
+             "दाऊदपुर": ["विकास एस.एच.जी."],
+             "देवलपुर": ["श्यामलाल"],
+             "धाराएं": ["जगन नाथ", "मोहम्मद वसीम अहमद"],
+	     "धारूपुर": ["मोहम्मद अशरफ"],
+	     "डोमनपुर": ["जगन्नाथ गुप्ता"],
+	         "गणेशगंज": ["राम अचल मिश्रा"],
+	     "गंजेहरी": ["अब्दुल रशीद खान"],
+             "घुसियारिया": ["नज़ीर अहमद"],
+             "हाजीपट्टी": ["कालिका प्रसाद दुबे", "नियाज़ अहमद"],
+             "हरखपुर": ["अखलाक अहमद खान"],
+             "हरखीपुर वीरापुर": ["लालती"],
+             "इसरौली": ["राम बरन कोरी"],
+             "जगदिसपुर ": ["सुंदरा देवी"],
+             "जुदुपुर": ["मोहम्मद हनीफ"],
+             "खादर बसंतपुर": ["उमेश प्रताप सिंह"],
+             "खडसा": ["शबनम बानो"],
+             "खोखीपुर": ["ताहिर अली"],
+             "कोटा": ["कमलेश कुमार शुक्ला"],
+             "कोटिया": ["ग़ौस पाक एस.एच.जी. कोटिया"],
+             "कोटवा": ["शादाब खान"],
+	         "कुड़वार": ["अमरावती", "पवन कुमार पांडे", "राम अचल"],
+             "माधोपुर आचार्य": ["सत्यदेव मिश्रा"],
+	         "मझना": [""],
+	         "मनियारी": ["साधन सहकारी समिति लिमिटेड बाबुरी"],
+	         "मनियारपुर": ["नाज़िश फातिमा"],
+	         "मड़हा": ["जमुना देवी"],
+	         "मसेतवा": ["विजय बहादुर यादव"],
+	         "माविया": ["लायक अहमद"],
+	         "मीरापुर": ["रिज़वान अहमद"],
+	        "मिथनेपुर": ["आशा देवी"],
+	        "मुडवा": ["त्रिलोकीनाथ"],
+             "मुडईनावाडा": ["नंदिनी महिला स्वयं सहायता समूह"],
+             "नरही": ["शारदा देवी"],
+	         "नरोत्तमपुर": ["अंतिमा कुमारी"],
+             "नौगवा रायतासी": ["चंद्रभान सिंह"],
+             "नौगवा तीर": ["शिवमूरत सिंह"],
+             "निरसहिया": ["शिव शंकर सिंह"],
+             "परसीपुर": ["बाबूराम तिवारी"],
+             "पतईपुर": ["बृजेश कुमार यादव"],
+             "पिपरी": ["शहीद रज़ा"],
+	         "प्रतापपुर": ["हैदर रज़ा"],
+	         "प्रतापपुर द्वितीय": ["केसरी देवी"],
+             "राजापुर": ["अमर बहादुर सिंह"],
+             "रामपुर": ["परवीन अख्तर"],
+             "रामपुर मथा": ["दीपक कुमार"],
+             "रनकेडीह": ["रिज़वाना बानो"],
+             "रवानिया पूर्व": ["महेश कुमार"],
+             "रवानिया पश्चिम": ["प्रदीप कुमार यादव"],
+	          "शाहपुर सरकंडे डीह": ["मोहम्मद फहीम"],
+	          "शनिचरा": ["विजय कुमार सिंह"],
+             "सराया पुरे विशन": ["सईद अहमद"],
+             "सराव": ["विद्याधर पांडे"],
+	         "सरकौडा": ["गीता सिंह", "जग प्रसाद"],
+             "सेंदुरी": ["मोहम्मद युसूफ", "मुस्तकीम खान"],
+             "सोहगौली": ["खुशबू मिश्रा"],
+             "सुरजीपुर": ["छोटेलाल"],
+             "टिकरिया": ["उमेश कुमार शर्मा"],
+             "ऊंचगांव": ["आत्म प्रकाश यादव"],
+             "विनायकपुर": ["राम करन"]
+        },
+        // लंभुआ: {
+        //     "बरौसा": ["रामलाल"],
+        //     "कटका": ["श्यामसुंदर"]
+        // },
+        // मोतिगरपुर: {
+        //     "पिपरी": ["मोहनलाल"],
+        //     "महुआरी": ["राकेश"]
+        // }
+    },
+
+    lucknow: {
+        malihabad: {
+            "नबीपनाह": ["रामलाल"],
+            "फूलमतीखेड़ा": ["श्यामसुंदर"]
+        },
+        bkt: {
+            "भिटौली": ["मोहनलाल"],
+            "कुम्हरावां": ["राकेश"]
+        }
+    },
+
+    ayodhya: {
+        rudauli: {
+            "मवई": ["रामलाल"],
+            "अशरफपुर": ["श्यामसुंदर"]
+        },
+        bikapur: {
+            "पट्टी": ["मोहनलाल"],
+            "मंगलसी": ["राकेश"]
+        }
+    },
+
+    pratapgarh: {
+        lalganj: {
+            "धनऊपुर": ["रामलाल"],
+            "अस्तभुजापुर": ["श्यामसुंदर"]
+        },
+        mandhata: {
+            "पुराना पुरवा": ["मोहनलाल"],
+            "नवाबगंज": ["राकेश"]
+        }
+    }
+};
+
+const shopNumberMap = {
+    "राम सूरत": "20490976",
+    "देव राज यादव": "20491200",
+    "मोहम्मद ज़ैद": "20492405",
+    "अरुण कुमार तिवारी": "20490473",
+    "गिरिजा प्रसाद": "20490392",
+    "गिरिजा दत्त": " 20491738",
+    "साधन सहकारी समिति लिमिटेड अगई": "20491199",
+    "रामनेवाज़": "20490485",
+    "वंदना": "20490971",
+    "मंजू": "20492417",
+    "दुर्गा प्रसाद जायसवाल": "20491378",
+    "जनार्दन पाठक": "20491810",
+    "श्रीराम कुमार": "20490385",
+    "ज़हीर अहमद": "20490025",
+    "विकास एस.एच.जी.": "20490386",
+    "श्यामलाल": "20490349",
+    
+    //Group
+    "जगन नाथ": "20491897",
+    "मोहम्मद वसीम अहमद": "20490969",
+    // End Group
+    
+    "मोहम्मद अशरफ": "20490668",
+    "जगन्नाथ गुप्ता": "20491823",
+    "राम अचल मिश्रा": "20490202",
+    "अब्दुल रशीद खान": "20490229",
+    "नज़ीर अहमद": "20490957",
+
+    //Group
+    "कालिका प्रसाद दुबे": "20491850",
+    "नियाज़ अहमद": "20491676",
+    // End Group
+
+    "अखलाक अहमद खान": " 20491614",
+    "लालती": "20492404",
+    "राम बरन कोरी": "20492401",
+    "सुंदरा देवी": "20491280",
+    "मोहम्मद हनीफ": "20490795",
+    "उमेश प्रताप सिंह": "20491457",
+    "शबनम बानो": "20492441",
+    "ताहिर अली": "20491677",
+    "कमलेश कुमार शुक्ला": "20490629",
+    "ग़ौस पाक एस.एच.जी. कोटिया": "20491326",
+    "शादाब खान": "20492554",
+
+//Group
+    "अमरावती": "20490192",
+    "पवन कुमार पांडे": "20490484",
+    "राम अचल": "20490554",
+// End Group
+
+    "सत्यदेव मिश्रा": "20490437",
+    "साधन सहकारी समिति लिमिटेड बाबुरी": "20490878",
+    "नाज़िश फातिमा": "20491549",
+    "जमुना देवी": "20492499",
+    "विजय बहादुर यादव": "20492478",
+    "लायक अहमद": "20490266",
+    "रिज़वान अहमद": "20491369",
+    "आशा देवी": "20490394",
+    "त्रिलोकीनाथ": "20491197",
+    "नंदिनी महिला स्वयं सहायता समूह": "20490956",
+    "शारदा देवी": "20490651",
+    "अंतिमा कुमारी": "20490571",
+    "चंद्रभान सिंह": "20490875",
+    "शिव मूरत सिंह": " 20491824",
+    "शिव शंकर सिंह": "20491451",
+    "बाबूराम तिवारी": "20490939",
+    "बृजेश कुमार यादव": "20492398",
+    "शहीद रज़ा": "20491339",
+    "हैदर रज़ा": "20491458",
+    "केसरी देवी": "20491213",
+    "अमर बहादुर सिंह": "20490634",
+    "परवीन अख्तर": "20490677",
+    "दीपक कुमार": "20492438",
+    "रिज़वाना बानो": "20491424",
+    "महेश कुमार": "20490204",
+    "प्रदीप कुमार यादव": "20490384",
+    "मोहम्मद फहीम": "20491610",
+    "विजय कुमार सिंह": "20492412",
+    "सईद अहमद": "20490951",
+   "विद्याधर पांडे": "20490849",
+
+//Group
+    "गीता सिंह": "20491350",
+    "जग प्रसाद": "20490849",
+// End Group
+
+//Group
+    "मोहम्मद युसूफ": "20491849",
+    "मुस्तकीम खान": "20491212",
+// End Group
+
+    "खुशबू मिश्रा": "20491881",
+    "छोटेलाल": "20490771",
+    "उमेश कुमार शर्मा": "20492399",
+    "आत्म प्रकाश यादव": "20491834",
+    "राम करन": "20490647"
+    
+
+};
+
+const district = document.getElementById("district");
+const block = document.getElementById("block");
+const village = document.getElementById("village");
+const shopWonerName = document.getElementById("shopWonerName");
+const shopNo = document.getElementById("shopNo");
+
+/* जिला change */
+district.addEventListener("change", () => {
+    block.innerHTML = '<option value="">ब्लॉक चुनें</option>';
+    village.innerHTML = '<option value="">पहले ब्लॉक चुनें</option>';
+    shopWonerName.innerHTML = '<option value="">चुनें</option>';
+
+    block.disabled = true;
+    village.disabled = true;
+    shopWonerName.disabled = true;
+    shopNo.value = "";
+
+    if (!district.value) return;
+
+    block.disabled = false;
+    for (let b in data[district.value]) {
+        block.innerHTML += `<option value="${b}">${b}</option>`;
+    }
+});
+
+/* ब्लॉक change */
+block.addEventListener("change", () => {
+    village.innerHTML = '<option value="">गांव चुनें</option>';
+    shopWonerName.innerHTML = '<option value="">चुनें</option>';
+
+    village.disabled = true;
+    shopWonerName.disabled = true;
+    shopNo.value = "";
+
+    if (!block.value) return;
+
+    village.disabled = false;
+    const villages = data[district.value][block.value];
+    for (let v in villages) {
+        village.innerHTML += `<option value="${v}">${v}</option>`;
+    }
+});
+
+/* गांव change → shop owner load */
+village.addEventListener("change", () => {
+    shopWonerName.innerHTML = '<option value="">चुनें</option>';
+    shopNo.value = "";
+
+    if (!village.value) {
+        shopWonerName.disabled = true;
+        return;
+    }
+
+    shopWonerName.disabled = false;
+    const owners = data[district.value][block.value][village.value];
+    owners.forEach(name => {
+        shopWonerName.innerHTML += `<option value="${name}">${name}</option>`;
+    });
+});
+
+/* दुकानदार change → दुकान संख्या auto fill */
+shopWonerName.addEventListener("change", () => {
+    shopNo.value = shopNumberMap[shopWonerName.value] || "";
+});
+</script>
+
+
+
+
+<script>
+let members=[];
+
+function showMember(){
+document.getElementById("mainForm").classList.add("hidden");
+document.getElementById("memberForm").classList.remove("hidden");
+}
+
+function showMain(){
+document.getElementById("memberForm").classList.add("hidden");
+document.getElementById("mainForm").classList.remove("hidden");
+}
+
+function saveMember(){
+if(members.length>=7){
+alert("Max 7 members allowed");return;
+}
+
+members.push({
+name:mName.value,
+ling:mGender.value,
+sambandh:mRelation.value,
+pita:mFather.value
+});
+
+mName.value="";mGender.value="";mRelation.value="";mFather.value="";
+renderMembers();
+}
+
+function renderMembers(){
+memberList.innerHTML="";
+members.forEach((m,i)=>{
+memberList.innerHTML+=`
+<div class="member-item">
+<b>Member ${i+1}</b> :
+${m.name}, ${m.ling}, ${m.sambandh}, ${m.pita}
+</div>`;
+});
+}
+
+function submitMain(){
+
+const rationNo = document.getElementById("rationNo").value;
+const cardType = document.getElementById("cardType").value;
+const shopWonerName = document.getElementById("shopWonerName").value;
+const shopNo = document.getElementById("shopNo").value;
+const holderName = document.getElementById("holderName").value;
+const holderFather = document.getElementById("holderFather").value;
+const holderMother = document.getElementById("holderMother").value;
+const totalMembers = document.getElementById("totalMembers").value;
+
+/* -------- Dynamic Member Variables -------- */
+let output={};
+
+members.forEach((m,i)=>{
+output[`name${i+1}`]=m.name;
+output[`ling${i+1}`]=m.ling;
+output[`sambandh${i+1}`]=m.sambandh;
+output[`pitaName${i+1}`]=m.pita;
+});
+
+// console.log("===== MAIN DATA =====");
+// console.log({rationNo,cardType,shopWonerName,shopNo,holderName,holderFather,holderMother,totalMembers});
+
+// console.log("===== MEMBER DATA =====");
+// console.log(output);
+
+/* Example usage */
+// console.log(`पहला सदस्य : ${output.name1 || ""}, लिंग: ${output.ling1 || ""}, सम्बन्ध: ${output.sambandh1 || ""}, पिता का नाम: ${output.pitaName1 || ""}`);
+// console.log(`दूसरा सदस्य : ${output.name2 || ""}, लिंग: ${output.ling2 || ""}, सम्बन्ध: ${output.sambandh2 || ""}, पिता का नाम: ${output.pitaName2 || ""}`);
+// console.log(`तीसरा सदस्य : ${output.name3 || ""}, लिंग: ${output.ling3 || ""}, सम्बन्ध: ${output.sambandh3 || ""}, पिता का नाम: ${output.pitaName3 || ""}`);
+// console.log(`चौथा सदस्य : ${output.name4 || ""}, लिंग: ${output.ling4 || ""}, सम्बन्ध: ${output.sambandh4 || ""}, पिता का नाम: ${output.pitaName4 || ""}`);
+// console.log(`पाँचवाँ सदस्य : ${output.name5 || ""}, लिंग: ${output.ling5 || ""}, सम्बन्ध: ${output.sambandh5 || ""}, पिता का नाम: ${output.pitaName5 || ""}`);
+// console.log(`छठा सदस्य : ${output.name6 || ""}, लिंग: ${output.ling6 || ""}, सम्बन्ध: ${output.sambandh6 || ""}, पिता का नाम: ${output.pitaName6 || ""}`);
+// console.log(`सातवाँ सदस्य : ${output.name7 || ""}, लिंग: ${output.ling7 || ""}, सम्बन्ध: ${output.sambandh7 || ""}, पिता का नाम: ${output.pitaName7 || ""}`);
+// console.log(`आठवाँ सदस्य : ${output.name8 || ""}, लिंग: ${output.ling8 || ""}, सम्बन्ध: ${output.sambandh8 || ""}, पिता का नाम: ${output.pitaName8 || ""}`);
+// console.log(`नौवाँ सदस्य : ${output.name9 || ""}, लिंग: ${output.ling9 || ""}, सम्बन्ध: ${output.sambandh9 || ""}, पिता का नाम: ${output.pitaName9 || ""}`);
+// console.log(`दसवाँ सदस्य : ${output.name10 || ""}, लिंग: ${output.ling10 || ""}, सम्बन्ध: ${output.sambandh10 || ""}, पिता का नाम: ${output.pitaName10 || ""}`);
+console.log(`राशन कार्ड नo : ${rationNo}`);
+alert(`राशन कार्ड नo : ${rationNo}`);
+
+//================== POPUP CODE ==================//
+const total = parseInt(totalMembers) || 0;
+
+/* -------- TABLE VISIBILITY FLAGS -------- */
+const tableFlags = createTableFlags(total);
+
+const {
+    tables1,
+    tables2,
+    tables3,
+    tables4,
+    tables5,
+    tables6,
+    tables7,
+    tables8,
+    tables9,
+    tables10,
+} = tableFlags;
+/* -------- POPUP HTML CONTENT -------- */
+
+const popupHTML = `
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ration Card Table - Optimized Alignment</title>
+    <style>
+        /* CSS: Basic Styling */
+        :root {
+            --border-color: #000;
+            --header-bg: #e8e8e8;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+
+        .headerText {
+            border: 1px solid black;
+            height: 20px;
+            margin-bottom: -1px;
+            padding: 9px;
+            background: gray;
+            color: white;
+        }
+
+        .headerText2 {
+            border: 1px solid black;
+            border-top: none;
+            height: 20px;
+            margin-top: 20px;
+            margin-top: -20.1px;
+            margin-bottom: 2px;
+            padding: 9px;
+            background: gray;
+            color: white;
+        }
+
+        .table-container {
+            max-width: fit-content; 
+            margin: auto;
+            background: white;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        table {
+            
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            width: auto; 
+            min-width: 650px; /* Thoda width badhaya gaya hai alignment ke liye */
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 6px 12px;
+            font-size: 13px;
+            vertical-align: middle;
+            text-align: left;
+            white-space: nowrap; 
+        }
+
+        /* Kram Sankhya Alignment */
+        .small-width {
+            width: 1%; 
+            text-align: center;
+            font-weight: bold;
+            line-height: 1.1;
+            padding: 4px;
+        }
+
+        /* Specific Width Alignment: Card No section matches 'Father Name' column */
+        .align-width {
+            width: 250px; /* Ye 'पिता का नाम' column ki width ke barabar set kiya hai */
+        }
+
+        .member-header {
+            background-color: var(--header-bg);
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .text-center { text-align: center; }
+
+        /* Print Button */
+        .print-btn {
+            display: block;
+            margin: 10px auto;
+            padding: 10px 30px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        /* --- Perfect A4 Print Logic --- */
+        @media print {
+            @page {
+                size: A4;
+                margin: 1cm 1.92cm; 
+            }
+            
+            body {
+                background-color: white;
+                padding: 0;
+                margin: 0;
+            }
+
+            .print-btn {
+                display: none;
+            }
+
+            .table-container {
+                box-shadow: none;
+                margin: 0;
+                padding: 0;
+                width: 100%;
+            }
+
+            table {
+                width: 100%; 
+            }
+        }
+
+        .hidden {
+    display: none;
+    }
+
+    </style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()">Print A4 Page</button>
+
+<div class="table-container">
+    <h4 style="text-align: center;" class="headerText">डिजिटाइ राशन कार्ड का विवरण </h4>
+    
+    <table>
+        <tbody>
+            <tr>
+                <td class="small-width">1.</td>
+                <td style="font-weight: bold;">डिजिटाइ राशन कार्ड संख्या </td>
+                <td class="align-width">${rationNo} </td>
+            </tr>
+            <tr>
+                <td class="small-width">2.</td>
+                <td style="font-weight: bold;">कार्ड का प्रकार </td>
+                <td class="align-width">${cardType} </td>
+            </tr>
+            <tr>
+                <td class="small-width">3.</td>
+                <td style="font-weight: bold;">दुकानदार का नाम </td>
+                <td class="align-width">${shopWonerName}</td>
+            </tr>
+            <tr>
+                <td class="small-width">4.</td>
+                <td style="font-weight: bold;">दुकान संख्या </td>
+                <td class="align-width">${shopNo}</td>
+            </tr>
+            <tr>
+                <td class="small-width">5.</td>
+                <td style="font-weight: bold;">धारक का नाम </td>
+                <td class="align-width">${holderName}</td>
+            </tr>
+            <tr>
+                <td class="small-width">6.</td>
+                <td style="font-weight: bold;">धारक के पिता/पति का नाम </td>
+                <td class="align-width">${holderFather}</td>
+            </tr>
+            <tr>
+                <td class="small-width">7.</td>
+                <td style="font-weight: bold;">धारक की माता का नाम </td>
+                <td class="align-width">${holderMother}</td>
+            </tr>
+            <tr>
+                <td class="small-width">8.</td>
+                <td style="font-weight: bold;">सदस्यों की कुल संख्या </td>
+                <td class="align-width">${totalMembers} </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h4 style="text-align: center; text-decoration: underline;" class="headerText2">सदस्यों का पूर्ण विवरण</h4>
+    <table>
+        <thead>
+            <tr class="member-header">
+                <td class="small-width" style="text-align: center;">क्रम <br> संख्या </td>
+                <td style="text-align: center;">सदस्य का नाम </td>
+                <td style="text-align: center;">लिंग </td>
+                <td style="text-align: center;">धारक से सम्बन्ध </td>
+                <td class="align-width" style="text-align: center;">पिता का नाम </td>
+            </tr>
+        </thead>
+        <tbody>
+            <tr id="tabel1" class="${tables1 ? '' : 'hidden'}">
+                <td class="small-width">1. </td>
+                <td>${output.name1 || ""}</td>
+                <td class="text-center">${output.ling1 || ""}</td>
+                <td>${output.sambandh1 || ""}</td>
+                <td class="align-width">${output.pitaName1 || ""}</td>
+            </tr>
+            <tr id="tabel2" class="${tables2 ? '' : 'hidden'}">
+                <td class="small-width">2. </td>
+                <td>${output.name2 || ""}</td>
+                <td class="text-center">${output.ling2 || ""}</td>
+                <td>${output.sambandh2 || ""}</td>
+                <td class="align-width">${output.pitaName2 || ""}</td>
+            </tr>
+            <tr id="tabel3" class="${tables3 ? '' : 'hidden'}">
+                <td class="small-width">3. </td>
+                <td>${output.name3 || ""}</td>
+                <td class="text-center">${output.ling3 || ""}</td>
+                <td>${output.sambandh3 || ""}</td>
+                <td class="align-width">${output.pitaName3 || ""}</td>
+            </tr>
+            <tr id="tabel4" class="${tables4 ? '' : 'hidden'}">
+                <td class="small-width">4. </td>
+                <td>${output.name4 || ""}</td>
+                <td class="text-center">${output.ling4 || ""}</td>
+                <td>${output.sambandh4 || ""}</td>
+                <td class="align-width">${output.pitaName4 || ""}</td>
+            </tr>
+            <tr id="tabel5" class="${tables5 ? '' : 'hidden'}">
+                <td class="small-width">5. </td>
+                <td>${output.name5 || ""}</td>
+                <td class="text-center">${output.ling5 || ""}</td>
+                <td>${output.sambandh5 || ""}</td>
+                <td class="align-width">${output.pitaName5 || ""}</td>
+            </tr>
+            <tr id="tabel6" class="${tables6 ? '' : 'hidden'}">
+                <td class="small-width">6. </td>
+                <td>${output.name6 || ""}</td>
+                <td class="text-center">${output.ling6 || ""}</td>
+                <td>${output.sambandh6 || ""}</td>
+                <td class="align-width">${output.pitaName6 || ""}</td>
+            </tr>
+            <tr id="tabel7" class="${tables7 ? '' : 'hidden'}">
+                <td class="small-width">7. </td>
+                <td>${output.name7 || ""}</td>
+                <td class="text-center">${output.ling7 || ""}</td>
+                <td>${output.sambandh7 || ""}</td>
+                <td class="align-width">${output.pitaName7 || ""}</td>
+            </tr>
+            <tr id="tabel8" class="${tables8 ? '' : 'hidden'}">
+                <td class="small-width">8. </td>
+                <td>${output.name8 || ""}</td>
+                <td class="text-center">${output.ling8 || ""}</td>
+                <td>${output.sambandh8 || ""}</td>
+                <td class="align-width">${output.pitaName8 || ""}</td>
+            </tr>
+            <tr id="tabel9" class="${tables9 ? '' : 'hidden'}">
+                <td class="small-width">9. </td>
+                <td>${output.name9 || ""}</td>
+                <td class="text-center">${output.ling9 || ""}</td>
+                <td>${output.sambandh9 || ""}</td>
+                <td class="align-width">${output.pitaName9 || ""}</td>
+            </tr>
+            <tr id="tabel10" class="${tables10 ? '' : 'hidden'}">
+                <td class="small-width">10. </td>
+                <td>${output.name10 || ""}</td>
+                <td class="text-center">${output.ling10 || ""}</td>
+                <td>${output.sambandh10 || ""}</td>
+                <td class="align-width">${output.pitaName10 || ""}</td>
+            </tr>
+            <tr>
+                <td colspan="5" style="width: 100%; height: 6px; padding: 0;"></td>
+            </tr>
+            <tr>
+                <td colspan="5" style="width: 100%; height: 8px; background: gray;"></td>
+            </tr>
+        </tbody>
+    </table>
+    
+</div>
+</body>
+</html>
+`;
+    /* -------- BLOB METHOD (SAFE & UNLIMITED) -------- */
+    const blob = new Blob([popupHTML],{type:"text/html"});
+    const url  = URL.createObjectURL(blob);
+
+    window.open(url,"popup","width=1200,height=500");
+
+}
+
+/*=====================================================*/
+         // dusra script code //
+/*=====================================================*/
+</script>
+</body>
+</html>
